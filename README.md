@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Muse
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Muse is a multi-agent AI workspace. Atlas (research), Nova (creative), and Sage (strategy) analyze a prompt in parallel; Muse combines their work into a final answer.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+vercel dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Link the project with `vercel link`, then add the local environment secret with `vercel env add OPENAI_API_KEY development` before starting the Vercel dev server.
+
+## Deploy to Vercel
+
+1. Import `firmanrosadi07-rgb/muse` at [vercel.com/new](https://vercel.com/new).
+2. Add `OPENAI_API_KEY` in **Project Settings → Environment Variables**. Keep it server-side; never add it to Vite variables or commit it.
+3. Deploy. The endpoint supports `gpt-4o-mini` and `gpt-4.1-mini`; the former is the default.
+
+The specialist agents provide analysis and recommendations in chat. They do not execute actions in external services.
