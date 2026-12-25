@@ -28,7 +28,7 @@ const specialists = [
   },
 ] as const
 
-const allowedModels = new Set(['gpt-4o-mini', 'gpt-4.1-mini'])
+const allowedModels = new Set(['gemini-3.8-flash', 'gemini-3.5-flash-lite'])
 const allowedAgents = new Set(['chat', 'image', 'video', 'code', 'voice', 'research'])
 const taskInstructions: Record<string, string> = {
   chat: 'Respond conversationally and helpfully.',
@@ -48,7 +48,7 @@ async function askModel(
   model: string,
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
 ) {
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+  const response = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -60,14 +60,14 @@ async function askModel(
 
   if (!response.ok) {
     const details = await response.text()
-    throw new Error(`OpenAI returned ${response.status}: ${details.slice(0, 300)}`)
+    throw new Error(`Gemini returned ${response.status}: ${details.slice(0, 300)}`)
   }
 
   const data = (await response.json()) as {
     choices?: Array<{ message?: { content?: string | null } }>
   }
   const answer = data.choices?.[0]?.message?.content?.trim()
-  if (!answer) throw new Error('OpenAI returned an empty response.')
+  if (!answer) throw new Error('Gemini returned an empty response.')
   return answer
 }
 
@@ -77,9 +77,9 @@ export default async function handler(req: ApiRequestWithHeaders, res: ApiRespon
     return
   }
 
-  const apiKey = process.env.OPENAI_API_KEY
+  const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
-    res.status(503).json({ error: 'AI belum dikonfigurasi. Tambahkan OPENAI_API_KEY di Vercel Project Settings → Environment Variables.' })
+    res.status(503).json({ error: 'AI belum dikonfigurasi. Tambahkan GEMINI_API_KEY di Vercel Project Settings → Environment Variables.' })
     return
   }
 
@@ -120,7 +120,7 @@ export default async function handler(req: ApiRequestWithHeaders, res: ApiRespon
   })
 
   const requestedModel = typeof req.body?.model === 'string' ? req.body.model : ''
-  const model = allowedModels.has(requestedModel) ? requestedModel : 'gpt-4o-mini'
+  const model = allowedModels.has(requestedModel) ? requestedModel : 'gemini-3.8-flash'
   const requestedMode = typeof req.body?.mode === 'string' ? req.body.mode : 'team'
   const modeInstruction = taskInstructions[requestedMode] ?? taskInstructions.team
   const enabledAgents = Array.isArray(req.body?.enabledAgents)
@@ -163,6 +163,6 @@ export default async function handler(req: ApiRequestWithHeaders, res: ApiRespon
   } catch (error) {
     const messageText = error instanceof Error ? error.message : 'Unknown AI service error.'
     console.error('Muse AI request failed:', messageText)
-    res.status(502).json({ error: 'Permintaan AI gagal. Periksa API key, saldo/provider OpenAI, lalu coba lagi.' })
+    res.status(502).json({ error: 'Permintaan AI gagal. Periksa API key, kuota/provider Gemini, lalu coba lagi.' })
   }
 }

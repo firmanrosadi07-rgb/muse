@@ -57,8 +57,8 @@ const agentCards: AgentCard[] = [
 
 const categories = ['Semua', 'Konten', 'Bisnis', 'Coding', 'Reset']
 const modelOptions = [
-  { id: 'gpt-4o-mini', label: 'GPT-4o mini' },
-  { id: 'gpt-4.1-mini', label: 'GPT-4.1 mini' },
+  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite' },
 ]
 
 const timeLabel = () =>
@@ -71,7 +71,7 @@ function App() {
   const [enabled, setEnabled] = useState<Record<AgentMode, boolean>>(
     Object.fromEntries(agentCards.map((agent) => [agent.id, agent.enabledByDefault])) as Record<AgentMode, boolean>,
   )
-  const [model, setModel] = useState(() => localStorage.getItem('muse-model') || 'gpt-4o-mini')
+  const [model, setModel] = useState(() => localStorage.getItem('muse-model-v2') || 'gemini-3.8-flash')
   const [taskMode, setTaskMode] = useState<AgentMode | 'team' | null>(null)
   const [taskPrompt, setTaskPrompt] = useState('')
   const [taskError, setTaskError] = useState('')
@@ -256,7 +256,7 @@ function App() {
         ) : (
           <section className="page-content profile-content">
             <div className="profile-hero"><div className="profile-picture">FR</div><div><p className="eyebrow">AKUN PERSONAL</p><h1>Creator</h1><p>Workspace Multi Agen AI</p></div></div>
-            <div className="settings-card"><div className="settings-row"><div className="settings-glyph"><Settings size={17} /></div><div><strong>Model AI</strong><small>Pilih model untuk semua agen</small></div></div><select aria-label="Pilih model AI" value={model} onChange={(event) => { setModel(event.target.value); localStorage.setItem('muse-model', event.target.value) }}>{modelOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}</select></div>
+            <div className="settings-card"><div className="settings-row"><div className="settings-glyph"><Settings size={17} /></div><div><strong>Model AI</strong><small>Pilih model untuk semua agen</small></div></div><select aria-label="Pilih model AI" value={model} onChange={(event) => { setModel(event.target.value); localStorage.setItem('muse-model-v2', event.target.value) }}>{modelOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}</select></div>
             <div className="settings-card"><div className="settings-row"><div className="settings-glyph"><BriefcaseBusiness size={17} /></div><div><strong>Keamanan API</strong><small>API key disimpan aman di server</small></div><Check size={17} className="secure-check" /></div></div>
             <p className="profile-footnote">Muse memberi analisis dan rekomendasi. Agen belum menjalankan aksi di aplikasi atau layanan eksternal.</p>
           </section>
